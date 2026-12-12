@@ -17,6 +17,12 @@
       "logs": {
         "enabled": true,
         "invocation_logs": true
+      },
+      "traces": {
+        "enabled": true
+      },
+      "issues": {
+        "enabled": true
       }
     }
   },
@@ -37,6 +43,12 @@
       "logs": {
         "enabled": true,
         "invocation_logs": true
+      },
+      "traces": {
+        "enabled": true
+      },
+      "issues": {
+        "enabled": true
       }
     },
     "kv_namespaces": [
@@ -46,5 +58,5 @@
       }
     ]
   },
-  "text": "{\n  \"name\": \"my-cv\",\n  \"account_id\": \"fb71c4eceaf623ae1b19b8b37d7a38cf\",\n  \"compatibility_date\": \"2026-08-01\",\n  \"upload_source_maps\": true,\n  \"workers_dev\": false,\n  \"preview_urls\": false,\n  \"routes\": [\n    {\n      \"pattern\": \"cv.you-find.me\",\n      \"custom_domain\": true\n    }\n  ],\n  \"observability\": {\n    \"logs\": {\n      \"enabled\": true,\n      \"invocation_logs\": true\n    }\n  },\n  \"kv_namespaces\": [\n    {\n      \"binding\": \"KV\",\n      \"id\": \"4101895d7dd24062931822748f744155\"\n    }\n  ]\n}\n"
+  "text": "{\n  \"name\": \"my-cv\",\n  \"account_id\": \"fb71c4eceaf623ae1b19b8b37d7a38cf\",\n  \"compatibility_date\": \"2026-08-01\",\n  \"upload_source_maps\": true,\n  \"workers_dev\": false,\n  \"preview_urls\": false,\n  \"routes\": [\n    {\n      \"pattern\": \"cv.you-find.me\",\n      \"custom_domain\": true\n    }\n  ],\n  \"observability\": {\n    \"logs\": {\n      \"enabled\": true,\n      \"invocation_logs\": true\n    },\n    \"traces\": {\n      \"enabled\": true\n    },\n    \"issues\": {\n      \"enabled\": true\n    }\n  },\n  \"kv_namespaces\": [\n    {\n      \"binding\": \"KV\",\n      \"id\": \"4101895d7dd24062931822748f744155\"\n    }\n  ]\n}\n"
 }

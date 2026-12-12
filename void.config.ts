@@ -22,6 +22,8 @@ export default defineConfig({
     routes: [{ pattern: "cv.you-find.me", custom_domain: true }],
     observability: {
       logs: { enabled: true, invocation_logs: true },
+      traces: { enabled: true },
+      issues: { enabled: true },
     },
   },
 });
