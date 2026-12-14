@@ -1,6 +1,6 @@
 # Deployment
 
-The site deploys as the `my-cv` Cloudflare Worker, bound to `cv.you-find.me` in `void.config.ts`.
+The site deploys as the `my-cv` Cloudflare Worker, bound to `cv.yiming1234.cn` in `void.config.ts`.
 Workers Builds deploys every push to `main` with `void deploy --platform cloudflare`. The Worker has
 no secrets or environment variables; its only binding is the `KV` namespace Void provisions.
 

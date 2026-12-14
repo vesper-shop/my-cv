@@ -1,6 +1,6 @@
 # AGENTS
 
-`my-cv` is a single-page CV served from a Cloudflare Worker at `cv.you-find.me`, built with Void,
+`my-cv` is a single-page CV served from a Cloudflare Worker at `cv.yiming1234.cn`, built with Void,
 Vite+, React 19, and Tailwind CSS 4. Read `docs/ARCHITECTURE.md` and `docs/DEPLOYMENT.md` before
 substantial changes.
 

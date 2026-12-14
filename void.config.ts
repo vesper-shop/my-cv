@@ -19,7 +19,7 @@ export default defineConfig({
     upload_source_maps: true,
     workers_dev: false,
     preview_urls: false,
-    routes: [{ pattern: "cv.you-find.me", custom_domain: true }],
+    routes: [{ pattern: "cv.yiming1234.cn", custom_domain: true }],
     observability: {
       logs: { enabled: true, invocation_logs: true },
       traces: { enabled: true },

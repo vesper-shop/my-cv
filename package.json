@@ -40,5 +40,5 @@
     "vite-plus": "1.10.0",
     "void": "1.14.0"
   },
-  "packageManager": "pnpm@12.28.0"
+  "packageManager": "pnpm@12.29.0"
 }
