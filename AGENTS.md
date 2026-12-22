@@ -22,6 +22,7 @@ substantial changes.
 pnpm dev                                   # Void dev server with local KV
 pnpm check                                 # Void codegen, formatting, lint, and TypeScript
 pnpm build                                 # Production build
+pnpm perf                                  # Lighthouse budgets on the live site; needs the global lhci (npm:@lhci/cli)
 pnpm cv publish <target> <grad|job> <en|zh> <file> # Validate a CV, render its PDF, store both in KV
 pnpm cv code <target> <grad|job>           # Prompt for an access code and store its digest
 ```

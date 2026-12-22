@@ -16,3 +16,4 @@ dist
 # Editors
 .idea/
 .vscode/
+.lighthouseci/

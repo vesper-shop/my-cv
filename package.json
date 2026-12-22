@@ -11,7 +11,8 @@
     "lint": "void prepare && vp lint",
     "format": "vp fmt",
     "postinstall": "void prepare",
-    "cv": "tsx scripts/cv.ts"
+    "cv": "tsx scripts/cv.ts",
+    "perf": "lhci autorun"
   },
   "dependencies": {
     "hono": "4.13.24",
