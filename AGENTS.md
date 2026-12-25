@@ -14,6 +14,7 @@ substantial changes.
 |            | redaction), `reader.ts` (server-only cookies and access), `i18n.ts` (UI text)              |
 | `scripts/` | `cv.ts`, the CLI that publishes CVs, PDFs and codes to KV; `pdf.tsx`, the two-page PDF     |
 | `data/`    | `example.json` (fictional, committed) and `private/` (real, gitignored)                    |
+| `tests/`   | Unit tests; `e2e/` holds the browser tests, run on the built Worker by `createTestApp`     |
 | `docs/`    | Architecture and deployment notes                                                          |
 
 ## Commands
@@ -22,6 +23,9 @@ substantial changes.
 pnpm dev                                   # Void dev server with local KV
 pnpm check                                 # Void codegen, formatting, lint, and TypeScript
 pnpm build                                 # Production build
+pnpm test                                  # Unit tests for lib/
+pnpm coverage                              # The same with v8 coverage; fails below 80%
+pnpm e2e                                   # Build, then drive the Worker in a browser with in-memory KV
 pnpm perf                                  # Lighthouse budgets on the live site; needs the global lhci (npm:@lhci/cli)
 pnpm cv publish <target> <grad|job> <en|zh> <file> # Validate a CV, render its PDF, store both in KV
 pnpm cv code <target> <grad|job>           # Prompt for an access code and store its digest

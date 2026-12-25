@@ -127,6 +127,7 @@
     @apply grid size-9 shrink-0 place-items-center rounded-full;
     background: var(--color-hover);
     color: var(--color-ink);
+    animation: breathe 3.2s ease-in-out infinite;
   }
 
   .code-field {
@@ -222,7 +223,20 @@
   }
 }
 
+@keyframes breathe {
+  0%,
+  100% {
+    transform: none;
+    opacity: 0.8;
+  }
+  50% {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .lock-badge,
   .revealed {
     animation: none;
   }

@@ -17,3 +17,5 @@ dist
 .idea/
 .vscode/
 .lighthouseci/
+coverage/
+e2e/.results/

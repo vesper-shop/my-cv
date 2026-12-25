@@ -106,47 +106,54 @@ function ContactIcon({ href }: { href: string | null }) {
   return <Globe className={className} aria-hidden />;
 }
 
-const SKILL_ICONS: Record<string, SimpleIcon> = {
-  TypeScript: siTypescript,
-  JavaScript: siJavascript,
-  Java: siOpenjdk,
-  Python: siPython,
-  Go: siGo,
-  "C++": siCplusplus,
-  React: siReact,
-  "React Native": siReact,
-  "Next.js": siNextdotjs,
-  "Vue 3": siVuedotjs,
-  SvelteKit: siSvelte,
-  SolidJS: siSolid,
-  Electron: siElectron,
-  Expo: siExpo,
-  "Tailwind CSS": siTailwindcss,
-  "Node.js": siNodedotjs,
-  Hono: siHono,
-  "Spring Boot": siSpringboot,
-  PostgreSQL: siPostgresql,
-  MySQL: siMysql,
-  MongoDB: siMongodb,
-  SQLite: siSqlite,
-  "Cloudflare D1": siCloudflare,
-  "Drizzle ORM": siDrizzle,
-  Docker: siDocker,
-  Nginx: siNginx,
-  "Cloudflare Workers": siCloudflareworkers,
-  R2: siCloudflare,
-  KV: siCloudflare,
-  "CI/CD": siGithubactions,
-  PyTorch: siPytorch,
-  MCP: siModelcontextprotocol,
+// In the same box a solid square looks bigger than a thin mark; the scales even them out.
+const SKILL_ICONS: Record<string, { icon: SimpleIcon; scale: number }> = {
+  TypeScript: { icon: siTypescript, scale: 0.86 },
+  JavaScript: { icon: siJavascript, scale: 0.86 },
+  Java: { icon: siOpenjdk, scale: 1.18 },
+  Python: { icon: siPython, scale: 0.88 },
+  Go: { icon: siGo, scale: 1.18 },
+  "C++": { icon: siCplusplus, scale: 0.88 },
+  React: { icon: siReact, scale: 1 },
+  "React Native": { icon: siReact, scale: 1 },
+  "Next.js": { icon: siNextdotjs, scale: 0.86 },
+  "Vue 3": { icon: siVuedotjs, scale: 1.1 },
+  SvelteKit: { icon: siSvelte, scale: 0.9 },
+  SolidJS: { icon: siSolid, scale: 0.92 },
+  Electron: { icon: siElectron, scale: 1.14 },
+  Expo: { icon: siExpo, scale: 1.08 },
+  "Tailwind CSS": { icon: siTailwindcss, scale: 1.18 },
+  "Node.js": { icon: siNodedotjs, scale: 0.9 },
+  Hono: { icon: siHono, scale: 1.06 },
+  "Spring Boot": { icon: siSpringboot, scale: 0.86 },
+  PostgreSQL: { icon: siPostgresql, scale: 1 },
+  MySQL: { icon: siMysql, scale: 1.18 },
+  MongoDB: { icon: siMongodb, scale: 1.18 },
+  SQLite: { icon: siSqlite, scale: 0.9 },
+  "Cloudflare D1": { icon: siCloudflare, scale: 1.18 },
+  "Drizzle ORM": { icon: siDrizzle, scale: 1.18 },
+  Docker: { icon: siDocker, scale: 1 },
+  Nginx: { icon: siNginx, scale: 0.9 },
+  "Cloudflare Workers": { icon: siCloudflareworkers, scale: 1 },
+  R2: { icon: siCloudflare, scale: 1.18 },
+  KV: { icon: siCloudflare, scale: 1.18 },
+  "CI/CD": { icon: siGithubactions, scale: 1 },
+  PyTorch: { icon: siPytorch, scale: 1.12 },
+  MCP: { icon: siModelcontextprotocol, scale: 1.08 },
 };
 
 function SkillIcon({ tag }: { tag: Rich }) {
   const name = tag.map((segment) => (segment.kind === "text" ? segment.text : "")).join("");
   if (!Object.hasOwn(SKILL_ICONS, name)) return null;
-  const icon = SKILL_ICONS[name]!;
+  const { icon, scale } = SKILL_ICONS[name]!;
   return (
-    <svg viewBox="0 0 24 24" fill="currentColor" className="size-3.5 shrink-0" aria-hidden>
+    <svg
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      className="size-3.5 shrink-0"
+      style={{ transform: `scale(${scale})` }}
+      aria-hidden
+    >
       <path d={icon.path} />
     </svg>
   );
@@ -252,13 +259,9 @@ function UnlockForm({ note, messages }: { note: Rich; messages: Messages }) {
   const form = useForm("/?unlock", { code: "" });
   return (
     <div className="unlock-panel grid w-full max-w-md content-start justify-items-center gap-4 text-center">
-      <motion.span
-        className="lock-badge"
-        animate={{ scale: [1, 1.08, 1], opacity: [0.8, 1, 0.8] }}
-        transition={{ duration: 3.2, repeat: Infinity, ease: "easeInOut" }}
-      >
+      <span className="lock-badge">
         <Lock className="size-5" aria-hidden />
-      </motion.span>
+      </span>
       <div className="grid gap-1">
         <p className="text-lg font-semibold text-ink">{messages.hireTitle}</p>
         <p className="text-sm text-muted">
@@ -301,7 +304,7 @@ export default function CvPage({ access, locale, theme, cv }: Props) {
   const messages = MESSAGES[locale];
   return (
     <MotionConfig reducedMotion="user">
-      <div className="theme" data-theme={theme}>
+      <div className="theme" data-theme={theme} lang={locale}>
         <nav className="mx-auto flex max-w-2xl justify-end gap-1 px-6 pt-6">
           {access !== null && (
             <a href="/pdf" download className="toolbar-button">
@@ -337,10 +340,7 @@ export default function CvPage({ access, locale, theme, cv }: Props) {
           </button>
         </nav>
 
-        <main
-          className="mx-auto grid max-w-2xl grid-cols-[minmax(0,1fr)] gap-12 px-6 pt-10 pb-24"
-          lang={locale}
-        >
+        <main className="mx-auto grid max-w-2xl grid-cols-[minmax(0,1fr)] gap-12 px-6 pt-10 pb-24">
           <motion.header className="grid gap-3" {...rise(0)}>
             <h1 className="text-4xl font-semibold tracking-tight text-ink">
               <RichText value={cv.name} />
